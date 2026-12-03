@@ -43,16 +43,16 @@ nav ul a:hover{opacity:1;text-decoration:none}
 .btn.ghost:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}
 .link::after{content:" ›"}
 .hero{background:#0324FF;color:#fff;text-align:left;padding:clamp(40px,6vw,88px) 0 clamp(48px,6vw,88px)}
-.hero-top{display:flex;align-items:center;gap:clamp(20px,4vw,56px);margin-bottom:clamp(20px,3vw,32px)}
-.hero-top h1{margin:0;max-width:13ch;text-align:left}
-.hero .lede{margin:0 0 28px;max-width:44ch;text-align:left}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center;max-width:1000px}
+.hero-text h1{margin:0 0 16px;max-width:12ch;text-align:left}
+.hero .lede{margin:0 0 28px;max-width:34ch;text-align:left}
 .hero .ctas{justify-content:flex-start}
 .hero .lede{color:#ffffffd9}
 .hero .btn{background:#fff;color:#0324FF}
 .hero .btn:hover{background:#eef1ff}
 .hero .link{color:#fff}
 .hero :focus-visible{outline-color:#fff}
-.hero img{width:clamp(110px,17vw,190px);height:auto;flex:none;display:block;margin:0}
+.hero img{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
 h1{font-weight:600;font-size:clamp(40px,6.4vw,72px);line-height:1.05;letter-spacing:-.035em;margin:0 auto 14px;max-width:14ch;text-wrap:balance}
 .lede{font-size:clamp(19px,2vw,24px);line-height:1.35;color:var(--mute);max-width:34ch;margin:0 auto 28px;text-wrap:balance}
 .hero .ctas{display:flex;gap:28px;justify-content:flex-start;align-items:center;flex-wrap:wrap;font-size:19px}
@@ -152,7 +152,7 @@ dialog::backdrop{background:#0005;-webkit-backdrop-filter:blur(8px);backdrop-fil
 .dlg .acts{display:flex;gap:10px;flex-wrap:wrap}
 .tiny{font-size:14px;color:var(--mute);margin:8px 0 0}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.panel{position:static}.rig{min-height:120px}}
-@media(max-width:640px){.hero-top h1{font-size:30px}.hero img{width:96px}nav ul{display:none}.steps,.reels{grid-template-columns:minmax(0,1fr)}.reels{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.reels a{border-radius:16px}.reels a:nth-child(3n+2){transform:none}.reels a:nth-child(even){transform:translateY(-18px)}.list.three{grid-template-columns:minmax(0,1fr)}.list.three .opt>b{flex-direction:row;justify-content:space-between;text-align:left}.bar .eur{display:block;margin:0}.lines{font-size:14px}}
+@media(max-width:640px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:20px}.hero img{max-width:180px}.hero-text{text-align:center}.hero-text h1,.hero .lede{margin-left:auto;margin-right:auto;text-align:center}.hero .ctas{justify-content:center}nav ul{display:none}.steps,.reels{grid-template-columns:minmax(0,1fr)}.reels{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.reels a{border-radius:16px}.reels a:nth-child(3n+2){transform:none}.reels a:nth-child(even){transform:translateY(-18px)}.list.three{grid-template-columns:minmax(0,1fr)}.list.three .opt>b{flex-direction:row;justify-content:space-between;text-align:left}.bar .eur{display:block;margin:0}.lines{font-size:14px}}
 </style>
 </head>
 <body>
@@ -162,13 +162,13 @@ dialog::backdrop{background:#0005;-webkit-backdrop-filter:blur(8px);backdrop-fil
   <a class="btn sm" href="#build">Get a price</a>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
-  <div class="hero-top">
-    <img src="hero-logo.png" alt="Shotlist, creative shop DXB" width="900" height="919">
+<header class="hero" id="top"><div class="wrap hero-grid">
+  <img src="hero-logo.png" alt="Shotlist, creative shop DXB" width="900" height="919">
+  <div class="hero-text">
     <h1>Build your shoot. See the price live.</h1>
-  </div>
   <p class="lede">Video and photo production in Dubai. Pick it, price it, book it on WhatsApp.</p>
   <div class="ctas"><a class="btn" href="#build">Build your shoot</a><a class="link" href="#work">See the work</a></div>
+  </div>
 </div></header>
 
 <section class="cfg" id="build"><div class="wrap">
