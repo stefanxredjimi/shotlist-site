@@ -321,6 +321,7 @@ const presets={
   reel:{type:'video',kit:'phone',cams:'1',hours:3,light:'none',refs:'yours',turn:'std',audio:false,drone:false,travel:false,hero:false,raw:false,reels:3,packs:0},
   launch:{type:'both',kit:'cinema',cams:'2',hours:8,light:'full',refs:'full',turn:'std',audio:true,drone:true,travel:false,hero:true,raw:false,reels:4,packs:1},
   event:{type:'video',kit:'cinema',cams:'3',hours:6,light:'basic',refs:'yours',turn:'exp',audio:true,drone:false,travel:false,hero:true,raw:true,reels:2,packs:0},
+  blank:{type:'video',kit:'cinema',cams:'1',hours:1,light:'none',refs:'yours',turn:'std',audio:false,drone:false,travel:false,hero:false,raw:false,reels:0,packs:0},
   photo:{type:'photo',kit:'cinema',cams:'1',hours:4,light:'full',refs:'mood',turn:'std',audio:false,drone:false,travel:false,hero:false,raw:false,reels:0,packs:2}
 };
 const val=n=>{const e=f.querySelector('[name='+n+']:checked');return e?e.value:null};
@@ -388,7 +389,7 @@ f.addEventListener('input',()=>{unpress();render()});
 f.addEventListener('submit',e=>e.preventDefault());
 document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.q;q[k]=Math.max(0,Math.min(20,q[k]+(+b.dataset.d)));unpress();render()}));
 document.querySelectorAll('#presets button').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.p)));
-$('reset').addEventListener('click',()=>apply('reel'));
+$('reset').addEventListener('click',()=>{apply('blank');const r=$('reset');r.textContent='Cleared';setTimeout(()=>r.textContent='Reset',1200);document.getElementById('build').scrollIntoView({behavior:'smooth'})});
 $('book').addEventListener('click',()=>{
   const r=render();
   const txt='Hi Shotlist, I built this shoot on your site ('+$('sid').textContent+'):\n\n'+r.L.map(([n,v])=>'• '+n+': '+(v<0?'−':'')+fmt(Math.abs(v))).join('\n')+'\n\nEstimate: '+fmt(r.t)+' '+$('eur').textContent+'\n\nDate: \nLocation: \nReferences: ';
