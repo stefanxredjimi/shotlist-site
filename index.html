@@ -182,6 +182,7 @@ dialog::backdrop{background:#0005;-webkit-backdrop-filter:blur(8px);backdrop-fil
       <button data-p="launch" aria-pressed="false">Brand launch</button>
       <button data-p="event" aria-pressed="false">Event</button>
       <button data-p="photo" aria-pressed="false">Product photos</button>
+      <button data-p="monthly" aria-pressed="false">Monthly content</button>
     </div>
   </div>
 
@@ -260,7 +261,7 @@ dialog::backdrop{background:#0005;-webkit-backdrop-filter:blur(8px);backdrop-fil
   </div>
 </div>
 <div class="bar" aria-live="polite"><div class="wrap">
-  <div><small>Estimated total</small><strong id="tot">AED 0</strong><span class="eur" id="eur">(≈ €0)</span></div>
+  <div><small id="totLabel">Estimated total</small><strong id="tot">AED 0</strong><span class="eur" id="eur">(≈ €0)</span></div>
   <div class="acts"><button class="btn ghost sm" type="button" id="reset">Reset</button><button class="btn" type="button" id="book">Book this shoot</button></div>
 </div></div>
 </section>
@@ -325,6 +326,7 @@ const presets={
   reel:{type:'video',kit:'phone',cams:'1',hours:3,light:'none',refs:'yours',turn:'std',audio:false,drone:false,travel:false,hero:false,raw:false,reels:3,packs:0},
   launch:{type:'both',kit:'cinema',cams:'2',hours:8,light:'full',refs:'full',turn:'std',audio:true,drone:true,travel:false,hero:true,raw:false,reels:4,packs:1},
   event:{type:'video',kit:'cinema',cams:'3',hours:6,light:'basic',refs:'yours',turn:'exp',audio:true,drone:false,travel:false,hero:true,raw:true,reels:2,packs:0},
+  monthly:{type:'video',kit:'cinema',cams:'1',hours:4,light:'basic',refs:'yours',turn:'std',audio:false,drone:false,travel:false,hero:false,raw:false,reels:8,packs:0},
   photo:{type:'photo',kit:'cinema',cams:'1',hours:4,light:'full',refs:'mood',turn:'std',audio:false,drone:false,travel:false,hero:false,raw:false,reels:0,packs:2}
 };
 const val=n=>{const e=f.querySelector('[name='+n+']:checked');return e?e.value:null};
@@ -358,9 +360,11 @@ function calc(){
   if(chk('raw')){L.push(['Raw footage',400]);ed+=400}
   t+=ed;
   if(turn==='exp'&&ed){L.push(['Express 72h turnaround',ed*.25]);t+=ed*.25}
+  const monthly=document.querySelector('#presets button[data-p=monthly]')?.getAttribute('aria-pressed')==='true';
+  if(monthly){L.push(['Monthly package rate (1 shoot + 8 reels)',-2000]);t-=2000}
   const cr={yours:0,mood:750,full:2000}[refs];
   if(cr){L.push([refs==='full'?'Concept, script and shot list':'Moodboard',cr]);t+=cr}
-  return {t,L,kit,cams,h,light};
+  return {t,L,kit,cams,h,light,monthly};
 }
 function render(){
   const r=calc();
@@ -374,7 +378,8 @@ function render(){
   $('track').innerHTML=Array.from({length:12},(_,i)=>'<i class="'+(i<r.h?'on':'')+'"></i>').join('');
   const end=9+r.h;$('wrapT').textContent=r.h?'Wrap '+(end>12?end-12:end)+(end>=12?' pm':' am'):'Wrap';
   $('lines').innerHTML=r.L.length?r.L.map(([n,v])=>'<li class="'+(v<0?'minus':'')+'"><span>'+n+'</span><span>'+(v<0?'−':'')+fmt(Math.abs(v))+'</span></li>').join(''):'<li class="empty"><span>Pick a format, camera and hours to start your quote.</span></li>';
-  $('tot').textContent=fmt(r.t);
+  $('tot').textContent=fmt(r.t)+(r.monthly?' /month':'');
+  $('totLabel').textContent=r.monthly?'Monthly total':'Estimated total';
   $('eur').textContent='(≈ €'+Math.round(r.t*EUR).toLocaleString('en-US')+')';
   $('sid').textContent='SL-'+String(Math.round(r.t)%9973).padStart(4,'0');
   last=Math.round(r.t);
@@ -397,7 +402,7 @@ document.querySelectorAll('#presets button').forEach(b=>b.addEventListener('clic
 $('reset').addEventListener('click',()=>{apply('blank');const r=$('reset');r.textContent='Cleared';setTimeout(()=>r.textContent='Reset',1200);document.getElementById('build').scrollIntoView({behavior:'smooth'})});
 $('book').addEventListener('click',()=>{
   const r=render();
-  const txt='Hi Shotlist, I built this shoot on your site ('+$('sid').textContent+'):\n\n'+r.L.map(([n,v])=>'• '+n+': '+(v<0?'−':'')+fmt(Math.abs(v))).join('\n')+'\n\nEstimate: '+fmt(r.t)+' '+$('eur').textContent+'\n\nDate: \nLocation: \nReferences: ';
+  const txt='Hi Shotlist, I built this shoot on your site ('+$('sid').textContent+'):\n\n'+r.L.map(([n,v])=>'• '+n+': '+(v<0?'−':'')+fmt(Math.abs(v))).join('\n')+'\n\nEstimate: '+fmt(r.t)+(r.monthly?' per month':'')+' '+$('eur').textContent+'\n\nDate: \nLocation: \nReferences: ';
   $('msg').textContent=txt;$('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);$('copied').textContent='';
   try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}
 });
