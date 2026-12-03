@@ -334,7 +334,7 @@ const drone='<svg width="84" height="44" viewBox="0 0 84 44" fill="none" stroke=
 let last=0;
 function calc(){
   const type=val('type'),kit=val('kit'),cams=+val('cams')||0,h=+$('hours').value,light=val('light'),refs=val('refs'),turn=val('turn');
-  const rate=kit==='cinema'?900:500, extra=kit==='cinema'?600:350;
+  const rate=kit==='phone'?500:900, extra=kit==='phone'?350:600;
   $('camHint').textContent='AED '+extra+'/hr';
   $('rVideo').textContent=fmt(rate)+'/hr';$('rPhoto').textContent=fmt(rate*.85)+'/hr';$('rBoth').textContent=fmt(rate*1.4)+'/hr';
   const mult={video:1,photo:.85,both:1.4}[type];
