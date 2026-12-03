@@ -55,7 +55,7 @@ nav ul a:hover{opacity:1;text-decoration:none}
 .hero img{width:clamp(110px,17vw,190px);height:auto;flex:none;display:block;margin:0}
 h1{font-weight:600;font-size:clamp(40px,6.4vw,72px);line-height:1.05;letter-spacing:-.035em;margin:0 auto 14px;max-width:14ch;text-wrap:balance}
 .lede{font-size:clamp(19px,2vw,24px);line-height:1.35;color:var(--mute);max-width:34ch;margin:0 auto 28px;text-wrap:balance}
-.hero .ctas{display:flex;gap:28px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:19px}
+.hero .ctas{display:flex;gap:28px;justify-content:flex-start;align-items:center;flex-wrap:wrap;font-size:19px}
 .cfg{border-top:0}
 .cfg>.wrap{padding-top:clamp(40px,5vw,72px)}
 .cfg-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
@@ -102,7 +102,7 @@ input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(
 input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--blue)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:#fff;box-shadow:0 0.5px 4px #0000004d,0 0 0 .5px #0000000a}
 input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff;box-shadow:0 .5px 4px #0000004d}
-.qty{display:flex;align-items:center;gap:16px;flex:none}
+.opt>b>.qty{display:flex;align-items:center;gap:16px;flex:none}
 .qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--acc);font:400 20px -apple-system,sans-serif;cursor:pointer;line-height:1}
 .qty button:hover{border-color:var(--acc)}
 .qty output{min-width:3ch;text-align:center;font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
