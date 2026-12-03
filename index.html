@@ -42,13 +42,17 @@ nav ul a:hover{opacity:1;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .btn.ghost:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}
 .link::after{content:" ›"}
-.hero{background:#0324FF;color:#fff;text-align:center;padding:clamp(40px,6vw,88px) 0 clamp(56px,7vw,104px)}
+.hero{background:#0324FF;color:#fff;text-align:left;padding:clamp(40px,6vw,88px) 0 clamp(48px,6vw,88px)}
+.hero-top{display:flex;align-items:center;gap:clamp(20px,4vw,56px);margin-bottom:clamp(20px,3vw,32px)}
+.hero-top h1{margin:0;max-width:13ch;text-align:left}
+.hero .lede{margin:0 0 28px;max-width:44ch;text-align:left}
+.hero .ctas{justify-content:flex-start}
 .hero .lede{color:#ffffffd9}
 .hero .btn{background:#fff;color:#0324FF}
 .hero .btn:hover{background:#eef1ff}
 .hero .link{color:#fff}
 .hero :focus-visible{outline-color:#fff}
-.hero img{width:min(400px,78vw);height:auto;display:block;margin:0 auto 20px}
+.hero img{width:clamp(110px,17vw,190px);height:auto;flex:none;display:block;margin:0}
 h1{font-weight:600;font-size:clamp(40px,6.4vw,72px);line-height:1.05;letter-spacing:-.035em;margin:0 auto 14px;max-width:14ch;text-wrap:balance}
 .lede{font-size:clamp(19px,2vw,24px);line-height:1.35;color:var(--mute);max-width:34ch;margin:0 auto 28px;text-wrap:balance}
 .hero .ctas{display:flex;gap:28px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:19px}
@@ -64,7 +68,7 @@ h2{font-weight:600;font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spac
 .panel .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:var(--mute)}
 .panel .top b{font-weight:600;color:var(--ink);font-size:17px}
 .rig{display:flex;align-items:flex-end;justify-content:center;gap:14px;flex-wrap:wrap;min-height:170px;padding:24px 8px 8px}
-.rig svg{flex:none;filter:drop-shadow(0 10px 14px #0324ff26)}
+.rig svg{flex:none}
 .track{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:18px 0 6px}
 .track i{height:6px;border-radius:3px;background:var(--line)}
 .track i.on{background:var(--blue)}
@@ -98,10 +102,10 @@ input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(
 input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--blue)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:#fff;box-shadow:0 0.5px 4px #0000004d,0 0 0 .5px #0000000a}
 input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff;box-shadow:0 .5px 4px #0000004d}
-.qty{display:flex;align-items:center;gap:6px;flex:none}
+.qty{display:flex;align-items:center;gap:16px;flex:none}
 .qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--acc);font:400 20px -apple-system,sans-serif;cursor:pointer;line-height:1}
 .qty button:hover{border-color:var(--acc)}
-.qty output{min-width:2ch;text-align:center;font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
+.qty output{min-width:3ch;text-align:center;font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
 .stepper>b{align-items:center}
 .bar{position:sticky;bottom:0;z-index:9;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
 .bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px;flex-wrap:wrap}
@@ -148,7 +152,7 @@ dialog::backdrop{background:#0005;-webkit-backdrop-filter:blur(8px);backdrop-fil
 .dlg .acts{display:flex;gap:10px;flex-wrap:wrap}
 .tiny{font-size:14px;color:var(--mute);margin:8px 0 0}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.panel{position:static}.rig{min-height:120px}}
-@media(max-width:640px){nav ul{display:none}.steps,.reels{grid-template-columns:minmax(0,1fr)}.reels{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.reels a{border-radius:16px}.reels a:nth-child(3n+2){transform:none}.reels a:nth-child(even){transform:translateY(-18px)}.list.three{grid-template-columns:minmax(0,1fr)}.list.three .opt>b{flex-direction:row;justify-content:space-between;text-align:left}.bar .eur{display:block;margin:0}.lines{font-size:14px}}
+@media(max-width:640px){.hero-top h1{font-size:30px}.hero img{width:96px}nav ul{display:none}.steps,.reels{grid-template-columns:minmax(0,1fr)}.reels{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.reels a{border-radius:16px}.reels a:nth-child(3n+2){transform:none}.reels a:nth-child(even){transform:translateY(-18px)}.list.three{grid-template-columns:minmax(0,1fr)}.list.three .opt>b{flex-direction:row;justify-content:space-between;text-align:left}.bar .eur{display:block;margin:0}.lines{font-size:14px}}
 </style>
 </head>
 <body>
@@ -159,8 +163,10 @@ dialog::backdrop{background:#0005;-webkit-backdrop-filter:blur(8px);backdrop-fil
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
-  <img src="hero-logo.png" alt="Shotlist, creative shop DXB" width="900" height="919">
-  <h1>Build your shoot. See the price live.</h1>
+  <div class="hero-top">
+    <img src="hero-logo.png" alt="Shotlist, creative shop DXB" width="900" height="919">
+    <h1>Build your shoot. See the price live.</h1>
+  </div>
   <p class="lede">Video and photo production in Dubai. Pick it, price it, book it on WhatsApp.</p>
   <div class="ctas"><a class="btn" href="#build">Build your shoot</a><a class="link" href="#work">See the work</a></div>
 </div></header>
@@ -189,9 +195,9 @@ dialog::backdrop{background:#0005;-webkit-backdrop-filter:blur(8px);backdrop-fil
     <form class="opts-col" id="f" novalidate>
       <div class="q"><h3>Format. <span>What are we shooting?</span></h3>
         <div class="list three">
-          <label class="opt"><input type="radio" name="type" value="video" checked><b><span>Video</span><em>Base rate</em></b></label>
-          <label class="opt"><input type="radio" name="type" value="photo"><b><span>Photo</span><em>−15%</em></b></label>
-          <label class="opt"><input type="radio" name="type" value="both"><b><span>Both</span><em>+40%</em></b></label>
+          <label class="opt"><input type="radio" name="type" value="video" checked><b><span>Video</span><small>Filming only</small><em id="rVideo">AED 900/hr</em></b></label>
+          <label class="opt"><input type="radio" name="type" value="photo"><b><span>Photo</span><small>Stills only</small><em id="rPhoto">AED 765/hr</em></b></label>
+          <label class="opt"><input type="radio" name="type" value="both"><b><span>Photo + video</span><small>One crew, same session</small><em id="rBoth">AED 1,260/hr</em></b></label>
         </div></div>
 
       <div class="q"><h3>Kit. <span>Which camera fits the job?</span></h3>
@@ -319,15 +325,16 @@ const presets={
 };
 const val=n=>{const e=f.querySelector('[name='+n+']:checked');return e?e.value:null};
 const chk=n=>f.querySelector('[name='+n+']').checked;
-const cam='<svg width="96" height="72" viewBox="0 0 58 44"><rect x="2" y="10" width="40" height="28" rx="6" fill="#0324FF"/><rect x="10" y="4" width="16" height="8" rx="2.5" fill="#0324FF"/><path d="M42 18l14-8v24l-14-8z" fill="#00149A"/><circle cx="22" cy="24" r="8.5" fill="#fff"/><circle cx="22" cy="24" r="4.5" fill="#00149A"/><circle cx="35" cy="16" r="1.6" fill="#ff4d4d"/></svg>';
-const phone='<svg width="52" height="90" viewBox="0 0 30 52"><rect x="2" y="2" width="26" height="48" rx="6" fill="#1d1d1f"/><rect x="4.5" y="5" width="21" height="42" rx="4" fill="#0324FF"/><rect x="11" y="6.5" width="8" height="2.5" rx="1.2" fill="#1d1d1f"/></svg>';
-const lamp='<svg width="56" height="98" viewBox="0 0 40 70"><rect x="4" y="2" width="32" height="24" rx="4" fill="#ffc83d"/><rect x="8" y="6" width="24" height="16" rx="2" fill="#fff6d1"/><path d="M20 26v38M10 66h20" stroke="#8e8e93" stroke-width="3" stroke-linecap="round"/></svg>';
-const drone='<svg width="84" height="45" viewBox="0 0 56 30"><path d="M8 8h40" stroke="#8e8e93" stroke-width="3" stroke-linecap="round"/><ellipse cx="8" cy="6" rx="7" ry="2" fill="#0324FF"/><ellipse cx="48" cy="6" rx="7" ry="2" fill="#0324FF"/><rect x="18" y="10" width="20" height="10" rx="4" fill="#0324FF"/><circle cx="28" cy="24" r="4" fill="#00149A"/></svg>';
+const cam='<svg width="84" height="64" viewBox="0 0 84 64" fill="none" stroke="#0324FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="16" width="56" height="40" rx="7"/><path d="M16 16v-6h18v6"/><circle cx="32" cy="36" r="11"/><circle cx="32" cy="36" r="4.5"/><path d="M60 30l18-10v32L60 42"/></svg>';
+const phone='<svg width="44" height="76" viewBox="0 0 44 76" fill="none" stroke="#0324FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="36" height="70" rx="8"/><path d="M17 10h10"/><circle cx="22" cy="64" r="2.5"/></svg>';
+const lamp='<svg width="52" height="84" viewBox="0 0 52 84" fill="none" stroke="#0324FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="44" height="30" rx="4"/><path d="M14 14h24M14 24h24"/><path d="M26 34v42M12 80l14-8 14 8"/></svg>';
+const drone='<svg width="84" height="44" viewBox="0 0 84 44" fill="none" stroke="#0324FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h18M60 8h18M15 8v8M69 8v8"/><path d="M15 16h54"/><rect x="30" y="14" width="24" height="14" rx="5"/><circle cx="42" cy="36" r="5"/></svg>';
 let last=0;
 function calc(){
   const type=val('type'),kit=val('kit'),cams=+val('cams'),h=+$('hours').value,light=val('light'),refs=val('refs'),turn=val('turn');
   const rate=kit==='cinema'?900:500, extra=kit==='cinema'?600:350;
   $('camHint').textContent='AED '+extra+'/hr';
+  $('rVideo').textContent=fmt(rate)+'/hr';$('rPhoto').textContent=fmt(rate*.85)+'/hr';$('rBoth').textContent=fmt(rate*1.4)+'/hr';
   const mult={video:1,photo:.85,both:1.4}[type];
   const L=[];
   let crew=h*(rate+(cams-1)*extra)*mult;
