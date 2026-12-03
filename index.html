@@ -177,7 +177,8 @@ dialog::backdrop{background:#0005;-webkit-backdrop-filter:blur(8px);backdrop-fil
   <div class="cfg-head">
     <h2>Build your shoot.</h2>
     <div class="presets" id="presets" role="group" aria-label="Start from a preset">
-      <button data-p="reel" aria-pressed="true">Instagram reel</button>
+      <button data-p="film" aria-pressed="true">60s brand film</button>
+      <button data-p="reel" aria-pressed="false">Instagram reels</button>
       <button data-p="launch" aria-pressed="false">Brand launch</button>
       <button data-p="event" aria-pressed="false">Event</button>
       <button data-p="photo" aria-pressed="false">Product photos</button>
@@ -197,15 +198,15 @@ dialog::backdrop{background:#0005;-webkit-backdrop-filter:blur(8px);backdrop-fil
     <form class="opts-col" id="f" novalidate>
       <div class="q"><h3>Format. <span>What are we shooting?</span></h3>
         <div class="list three">
-          <label class="opt"><input type="radio" name="type" value="video" checked><b><span>Video</span><small>Filming only</small><em id="rVideo">AED 900/hr</em></b></label>
-          <label class="opt"><input type="radio" name="type" value="photo"><b><span>Photo</span><small>Stills only</small><em id="rPhoto">AED 765/hr</em></b></label>
-          <label class="opt"><input type="radio" name="type" value="both"><b><span>Photo + video</span><small>One crew, same session</small><em id="rBoth">AED 1,260/hr</em></b></label>
+          <label class="opt"><input type="radio" name="type" value="video" checked><b><span>Video</span><small>Filming only</small><em id="rVideo">AED 750/hr</em></b></label>
+          <label class="opt"><input type="radio" name="type" value="photo"><b><span>Photo</span><small>Stills only</small><em id="rPhoto">AED 638/hr</em></b></label>
+          <label class="opt"><input type="radio" name="type" value="both"><b><span>Photo + video</span><small>One crew, same session</small><em id="rBoth">AED 1,050/hr</em></b></label>
         </div></div>
 
       <div class="q"><h3>Kit. <span>Which camera fits the job?</span></h3>
         <div class="list">
-          <label class="opt"><input type="radio" name="kit" value="cinema" checked><b><span>Cinema camera<small>Sony FX3 and cinema lenses. Brand films, ads, depth and grade.</small></span><em>AED 900/hr</em></b></label>
-          <label class="opt"><input type="radio" name="kit" value="phone"><b><span>Phone shoot<small>Native to social, shot and cut fast. Its own format.</small></span><em>AED 500/hr</em></b></label>
+          <label class="opt"><input type="radio" name="kit" value="cinema" checked><b><span>Cinema camera<small>Sony FX3, cinema lenses and stabiliser. Brand films, ads, depth and grade.</small></span><em>AED 750/hr</em></b></label>
+          <label class="opt"><input type="radio" name="kit" value="phone"><b><span>Phone shoot<small>Native to social, shot and cut fast. Its own format.</small></span><em>AED 450/hr</em></b></label>
         </div></div>
 
       <div class="q"><h3>Cameras. <span>How many angles?</span></h3>
@@ -214,7 +215,7 @@ dialog::backdrop{background:#0005;-webkit-backdrop-filter:blur(8px);backdrop-fil
           <label class="opt"><input type="radio" name="cams" value="2"><b><span>2</span><small>Interviews</small></b></label>
           <label class="opt"><input type="radio" name="cams" value="3"><b><span>3</span><small>Events</small></b></label>
         </div>
-        <p class="tiny">Each extra camera comes with its own operator, <span id="camHint">AED 600/hr</span>.</p></div>
+        <p class="tiny">Each extra camera comes with its own operator, <span id="camHint">AED 500/hr</span>.</p></div>
 
       <div class="q"><h3>Time on set. <span>Full days get 10% off.</span></h3>
         <div class="slider"><input type="range" id="hours" min="0" max="12" value="3" aria-label="Hours on set"><output id="hOut" for="hours">3 hrs</output></div></div>
@@ -222,32 +223,32 @@ dialog::backdrop{background:#0005;-webkit-backdrop-filter:blur(8px);backdrop-fil
       <div class="q"><h3>Lighting. <span>How should it look?</span></h3>
         <div class="list">
           <label class="opt"><input type="radio" name="light" value="none" checked><b><span>Natural light<small>Daylight and existing light.</small></span><em>Included</em></b></label>
-          <label class="opt"><input type="radio" name="light" value="basic"><b><span>Basic kit<small>Two LED panels and diffusion.</small></span><em>+ AED 450</em></b></label>
-          <label class="opt"><input type="radio" name="light" value="full"><b><span>Full rig and gaffer<small>Shaped, cinematic light.</small></span><em>+ AED 1,400</em></b></label>
+          <label class="opt"><input type="radio" name="light" value="basic"><b><span>Basic kit<small>Two LED panels and diffusion.</small></span><em>+ AED 500</em></b></label>
+          <label class="opt"><input type="radio" name="light" value="full"><b><span>Full rig and gaffer<small>Shaped, cinematic light.</small></span><em>+ AED 1,500</em></b></label>
         </div></div>
 
       <div class="q"><h3>Extras. <span>Add what you need.</span></h3>
         <div class="list">
-          <label class="opt"><input type="checkbox" name="audio"><b><span>Pro audio<small>Wireless lav mics.</small></span><em>+ AED 250</em></b></label>
-          <label class="opt"><input type="checkbox" name="drone"><b><span>Drone<small>Licensed pilot.</small></span><em>+ AED 900</em></b></label>
+          <label class="opt"><input type="checkbox" name="audio"><b><span>Pro audio<small>Wireless lav mics.</small></span><em>+ AED 300</em></b></label>
+          <label class="opt"><input type="checkbox" name="drone"><b><span>Drone<small>Licensed pilot.</small></span><em>+ AED 1,200</em></b></label>
           <label class="opt"><input type="checkbox" name="travel"><b><span>Outside Dubai<small>Abu Dhabi, Sharjah, RAK.</small></span><em>+ AED 500</em></b></label>
         </div></div>
 
       <div class="q"><h3>Deliverables. <span>What you walk away with.</span></h3>
         <div class="list">
-          <div class="opt stepper"><b><span>Reels 9:16<small>15–30s, edited and captioned. AED 450 each.</small></span>
+          <div class="opt stepper"><b><span>Reels 9:16<small>15–30s, edited and captioned. AED 750 each.</small></span>
             <span class="qty"><button type="button" data-q="reels" data-d="-1" aria-label="One less reel">−</button><output id="reels">2</output><button type="button" data-q="reels" data-d="1" aria-label="One more reel">+</button></span></b></div>
-          <div class="opt stepper"><b><span>Photo packs<small>20 retouched photos. AED 600 per pack.</small></span>
+          <div class="opt stepper"><b><span>Photo packs<small>20 retouched photos. AED 800 per pack.</small></span>
             <span class="qty"><button type="button" data-q="packs" data-d="-1" aria-label="One less photo pack">−</button><output id="packs">0</output><button type="button" data-q="packs" data-d="1" aria-label="One more photo pack">+</button></span></b></div>
-          <label class="opt"><input type="checkbox" name="hero"><b><span>Hero film<small>60–90s brand film, graded.</small></span><em>+ AED 2,500</em></b></label>
-          <label class="opt"><input type="checkbox" name="raw"><b><span>Raw footage<small>All files on a drive link.</small></span><em>+ AED 300</em></b></label>
+          <label class="opt"><input type="checkbox" name="hero"><b><span>60s brand film<small>Edited, colour graded, music licensed.</small></span><em>+ AED 2,500</em></b></label>
+          <label class="opt"><input type="checkbox" name="raw"><b><span>Raw footage<small>All files on a drive link.</small></span><em>+ AED 400</em></b></label>
         </div></div>
 
       <div class="q"><h3>Creative. <span>Do you have references?</span></h3>
         <div class="list">
           <label class="opt"><input type="radio" name="refs" value="yours" checked><b><span>I have references<small>Send links and we match the look.</small></span><em>Included</em></b></label>
           <label class="opt"><input type="radio" name="refs" value="mood"><b><span>Build me a moodboard<small>Look, frames and colour, agreed before the shoot.</small></span><em>+ AED 750</em></b></label>
-          <label class="opt"><input type="radio" name="refs" value="full"><b><span>Full creative<small>Concept, script and shot list.</small></span><em>+ AED 1,800</em></b></label>
+          <label class="opt"><input type="radio" name="refs" value="full"><b><span>Full creative<small>Concept, script and shot list.</small></span><em>+ AED 2,000</em></b></label>
         </div></div>
 
       <div class="q"><h3>Turnaround. <span>When do you need it?</span></h3>
@@ -320,6 +321,7 @@ const f=document.getElementById('f'), $=id=>document.getElementById(id);
 const q={reels:2,packs:0};
 const fmt=n=>'AED '+Math.round(n).toLocaleString('en-US');
 const presets={
+  film:{type:'video',kit:'cinema',cams:'1',hours:4,light:'basic',refs:'yours',turn:'std',audio:false,drone:false,travel:false,hero:true,raw:false,reels:0,packs:0},
   reel:{type:'video',kit:'phone',cams:'1',hours:3,light:'none',refs:'yours',turn:'std',audio:false,drone:false,travel:false,hero:false,raw:false,reels:3,packs:0},
   launch:{type:'both',kit:'cinema',cams:'2',hours:8,light:'full',refs:'full',turn:'std',audio:true,drone:true,travel:false,hero:true,raw:false,reels:4,packs:1},
   event:{type:'video',kit:'cinema',cams:'3',hours:6,light:'basic',refs:'yours',turn:'exp',audio:true,drone:false,travel:false,hero:true,raw:true,reels:2,packs:0},
@@ -334,7 +336,7 @@ const drone='<svg width="84" height="44" viewBox="0 0 84 44" fill="none" stroke=
 let last=0;
 function calc(){
   const type=val('type'),kit=val('kit'),cams=+val('cams')||0,h=+$('hours').value,light=val('light'),refs=val('refs'),turn=val('turn');
-  const rate=kit==='phone'?500:900, extra=kit==='phone'?350:600;
+  const rate=kit==='phone'?450:750, extra=kit==='phone'?300:500;
   $('camHint').textContent='AED '+extra+'/hr';
   $('rVideo').textContent=fmt(rate)+'/hr';$('rPhoto').textContent=fmt(rate*.85)+'/hr';$('rBoth').textContent=fmt(rate*1.4)+'/hr';
   const mult={video:1,photo:.85,both:1.4}[type];
@@ -344,19 +346,19 @@ function calc(){
   L.push([cams+(kit==='cinema'?' cinema':' phone')+(cams>1?' cameras':' camera')+', '+h+(h>1?' hrs':' hr')+(type==='both'?', photo + video':type==='photo'?', photo':''),crew]);}
   if(crew&&h>=8){L.push(['Full-day rate, 10% off crew',-crew*.1]);crew*=.9}
   let t=crew;
-  const lt={none:0,basic:450,full:1400}[light];
+  const lt={none:0,basic:500,full:1500}[light];
   if(lt){L.push([light==='full'?'Full lighting rig and gaffer':'Basic lighting kit',lt]);t+=lt}
-  if(chk('audio')){L.push(['Pro audio',250]);t+=250}
-  if(chk('drone')){L.push(['Drone and licensed pilot',900]);t+=900}
+  if(chk('audio')){L.push(['Pro audio',300]);t+=300}
+  if(chk('drone')){L.push(['Drone and licensed pilot',1200]);t+=1200}
   if(chk('travel')){L.push(['Travel outside Dubai',500]);t+=500}
   let ed=0;
-  if(q.reels){L.push([q.reels+(q.reels>1?' reels':' reel')+' 9:16',q.reels*450]);ed+=q.reels*450}
-  if(q.packs){L.push([q.packs*20+' retouched photos',q.packs*600]);ed+=q.packs*600}
-  if(chk('hero')){L.push(['Hero film, 60–90s',2500]);ed+=2500}
-  if(chk('raw')){L.push(['Raw footage',300]);ed+=300}
+  if(q.reels){L.push([q.reels+(q.reels>1?' reels':' reel')+' 9:16',q.reels*750]);ed+=q.reels*750}
+  if(q.packs){L.push([q.packs*20+' retouched photos',q.packs*800]);ed+=q.packs*800}
+  if(chk('hero')){L.push(['60s brand film, edited and graded',2500]);ed+=2500}
+  if(chk('raw')){L.push(['Raw footage',400]);ed+=400}
   t+=ed;
   if(turn==='exp'&&ed){L.push(['Express 72h turnaround',ed*.25]);t+=ed*.25}
-  const cr={yours:0,mood:750,full:1800}[refs];
+  const cr={yours:0,mood:750,full:2000}[refs];
   if(cr){L.push([refs==='full'?'Concept, script and shot list':'Moodboard',cr]);t+=cr}
   return {t,L,kit,cams,h,light};
 }
@@ -401,7 +403,7 @@ $('book').addEventListener('click',()=>{
 });
 $('close').addEventListener('click',()=>{try{$('dlg').close()}catch(e){$('dlg').removeAttribute('open')}});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copied').textContent='Copied. Paste it into WhatsApp or email.'}catch(e){$('copied').textContent='Copy was blocked. Select the text above and copy it.'}});
-apply('reel');
+apply('film');
 }
 </script>
 </body>
