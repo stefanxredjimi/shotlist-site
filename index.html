@@ -69,6 +69,8 @@ h2{font-weight:600;font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spac
 .panel .top b{font-weight:600;color:var(--ink);font-size:17px}
 .rig{display:flex;align-items:flex-end;justify-content:center;gap:14px;flex-wrap:wrap;min-height:170px;padding:24px 8px 8px}
 .rig svg{flex:none}
+.rig .empty{align-self:center;color:var(--mute);font-size:15px}
+.lines li.empty{color:var(--mute);justify-content:center}
 .track{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:18px 0 6px}
 .track i{height:6px;border-radius:3px;background:var(--line)}
 .track i.on{background:var(--blue)}
@@ -215,7 +217,7 @@ dialog::backdrop{background:#0005;-webkit-backdrop-filter:blur(8px);backdrop-fil
         <p class="tiny">Each extra camera comes with its own operator, <span id="camHint">AED 600/hr</span>.</p></div>
 
       <div class="q"><h3>Time on set. <span>Full days get 10% off.</span></h3>
-        <div class="slider"><input type="range" id="hours" min="1" max="12" value="3" aria-label="Hours on set"><output id="hOut" for="hours">3 hrs</output></div></div>
+        <div class="slider"><input type="range" id="hours" min="0" max="12" value="3" aria-label="Hours on set"><output id="hOut" for="hours">3 hrs</output></div></div>
 
       <div class="q"><h3>Lighting. <span>How should it look?</span></h3>
         <div class="list">
@@ -321,7 +323,6 @@ const presets={
   reel:{type:'video',kit:'phone',cams:'1',hours:3,light:'none',refs:'yours',turn:'std',audio:false,drone:false,travel:false,hero:false,raw:false,reels:3,packs:0},
   launch:{type:'both',kit:'cinema',cams:'2',hours:8,light:'full',refs:'full',turn:'std',audio:true,drone:true,travel:false,hero:true,raw:false,reels:4,packs:1},
   event:{type:'video',kit:'cinema',cams:'3',hours:6,light:'basic',refs:'yours',turn:'exp',audio:true,drone:false,travel:false,hero:true,raw:true,reels:2,packs:0},
-  blank:{type:'video',kit:'cinema',cams:'1',hours:1,light:'none',refs:'yours',turn:'std',audio:false,drone:false,travel:false,hero:false,raw:false,reels:0,packs:0},
   photo:{type:'photo',kit:'cinema',cams:'1',hours:4,light:'full',refs:'mood',turn:'std',audio:false,drone:false,travel:false,hero:false,raw:false,reels:0,packs:2}
 };
 const val=n=>{const e=f.querySelector('[name='+n+']:checked');return e?e.value:null};
@@ -332,15 +333,16 @@ const lamp='<svg width="52" height="84" viewBox="0 0 52 84" fill="none" stroke="
 const drone='<svg width="84" height="44" viewBox="0 0 84 44" fill="none" stroke="#0324FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h18M60 8h18M15 8v8M69 8v8"/><path d="M15 16h54"/><rect x="30" y="14" width="24" height="14" rx="5"/><circle cx="42" cy="36" r="5"/></svg>';
 let last=0;
 function calc(){
-  const type=val('type'),kit=val('kit'),cams=+val('cams'),h=+$('hours').value,light=val('light'),refs=val('refs'),turn=val('turn');
+  const type=val('type'),kit=val('kit'),cams=+val('cams')||0,h=+$('hours').value,light=val('light'),refs=val('refs'),turn=val('turn');
   const rate=kit==='cinema'?900:500, extra=kit==='cinema'?600:350;
   $('camHint').textContent='AED '+extra+'/hr';
   $('rVideo').textContent=fmt(rate)+'/hr';$('rPhoto').textContent=fmt(rate*.85)+'/hr';$('rBoth').textContent=fmt(rate*1.4)+'/hr';
   const mult={video:1,photo:.85,both:1.4}[type];
   const L=[];
-  let crew=h*(rate+(cams-1)*extra)*mult;
-  L.push([cams+(kit==='cinema'?' cinema':' phone')+(cams>1?' cameras':' camera')+', '+h+(h>1?' hrs':' hr')+(type==='both'?', photo + video':type==='photo'?', photo':''),crew]);
-  if(h>=8){L.push(['Full-day rate, 10% off crew',-crew*.1]);crew*=.9}
+  let crew=0;
+  if(type&&kit&&cams&&h){crew=h*(rate+(cams-1)*extra)*mult;
+  L.push([cams+(kit==='cinema'?' cinema':' phone')+(cams>1?' cameras':' camera')+', '+h+(h>1?' hrs':' hr')+(type==='both'?', photo + video':type==='photo'?', photo':''),crew]);}
+  if(crew&&h>=8){L.push(['Full-day rate, 10% off crew',-crew*.1]);crew*=.9}
   let t=crew;
   const lt={none:0,basic:450,full:1400}[light];
   if(lt){L.push([light==='full'?'Full lighting rig and gaffer':'Basic lighting kit',lt]);t+=lt}
@@ -360,16 +362,16 @@ function calc(){
 }
 function render(){
   const r=calc();
-  $('hOut').textContent=r.h+(r.h>1?' hrs':' hr');
-  $('hours').style.setProperty('--p',((r.h-1)/11*100)+'%');
+  $('hOut').textContent=r.h+(r.h===1?' hr':' hrs');
+  $('hours').style.setProperty('--p',(r.h/12*100)+'%');
   $('reels').textContent=q.reels;$('packs').textContent=q.packs;
-  let rig='';for(let i=0;i<r.cams;i++)rig+=r.kit==='cinema'?cam:phone;
+  let rig='';if(r.kit)for(let i=0;i<r.cams;i++)rig+=r.kit==='cinema'?cam:phone;
   rig+=r.light==='basic'?lamp:r.light==='full'?lamp+lamp:'';
   if(chk('drone'))rig+=drone;
-  $('rig').innerHTML=rig;
+  $('rig').innerHTML=rig||'<span class="empty">Your setup appears here</span>';
   $('track').innerHTML=Array.from({length:12},(_,i)=>'<i class="'+(i<r.h?'on':'')+'"></i>').join('');
-  const end=9+r.h;$('wrapT').textContent='Wrap '+(end>12?end-12:end)+(end>=12?' pm':' am');
-  $('lines').innerHTML=r.L.map(([n,v])=>'<li class="'+(v<0?'minus':'')+'"><span>'+n+'</span><span>'+(v<0?'−':'')+fmt(Math.abs(v))+'</span></li>').join('');
+  const end=9+r.h;$('wrapT').textContent=r.h?'Wrap '+(end>12?end-12:end)+(end>=12?' pm':' am'):'Wrap';
+  $('lines').innerHTML=r.L.length?r.L.map(([n,v])=>'<li class="'+(v<0?'minus':'')+'"><span>'+n+'</span><span>'+(v<0?'−':'')+fmt(Math.abs(v))+'</span></li>').join(''):'<li class="empty"><span>Pick a format, camera and hours to start your quote.</span></li>';
   $('tot').textContent=fmt(r.t);
   $('eur').textContent='(≈ €'+Math.round(r.t*EUR).toLocaleString('en-US')+')';
   $('sid').textContent='SL-'+String(Math.round(r.t)%9973).padStart(4,'0');
@@ -378,6 +380,7 @@ function render(){
 }
 const unpress=()=>document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed','false'));
 function apply(p){
+  if(p==='blank'){f.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(e=>e.checked=false);$('hours').value=0;q.reels=0;q.packs=0;unpress();render();return}
   const o=presets[p];if(!o)return;
   ['type','kit','cams','light','refs','turn'].forEach(n=>{const e=f.querySelector('[name='+n+'][value="'+o[n]+'"]');if(e)e.checked=true});
   ['audio','drone','travel','hero','raw'].forEach(n=>f.querySelector('[name='+n+']').checked=o[n]);
